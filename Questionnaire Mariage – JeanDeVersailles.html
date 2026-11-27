@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire Mariage – JeanDeVersailles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formel, élégant, tendre — une maison de prestige qui reçoit ses mariés
+   IDEA: un carnet de mariage relié, pages de papier vélin, filets dorés
+   PICTURE: le formulaire lui-même, sous un frontispice monogramme JDV
+   COLOUR and TYPE: blanc, bordeaux #6e1a37, or champagne #b8955a ; Cormorant Garamond + Jost
+   LAYOUT: une colonne calme, sections numérotées en chiffres romains, barre de récap fixe */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170b10);--paper:light-dark(#fbf8f4,#22121a);--ink:light-dark(#241418,#f3e9ea);
+--mute:light-dark(#6f5d62,#bfa9ae);--wine:light-dark(#6e1a37,#e7a3b8);--wine-d:light-dark(#4d1026,#f3c3d1);
+--gold:light-dark(#a8834a,#d6b47c);--line:light-dark(#e8ddd2,#3a2530);--field:light-dark(#ffffff,#1b0d13);--sel:light-dark(#f7eef0,#341b26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+.hero{background:var(--wine);color:#fff;padding:clamp(40px,7vw,88px) max(5vw,16px) clamp(36px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.hero svg.mono{width:clamp(110px,16vw,150px);height:auto;display:block;margin:0 auto 18px}
+.hero .brand{font:400 13px/1 Jost,sans-serif;letter-spacing:.08em;color:#ead6b4;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,6vw,54px);color:#fff}
+.hero p{max-width:620px;margin:16px auto 0;color:#f2dfe5;font-size:17px}
+.hero .conf{display:inline-block;margin-top:22px;border:1px solid #c9a76f;color:#ead6b4;padding:8px 18px;border-radius:40px;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,12px);scrollbar-width:none}
+nav.toc a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:30px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--wine);background:var(--sel);outline:none}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 140px}
+section{padding:clamp(36px,5vw,56px) 0 8px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sh .n{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:28px;flex:none;width:44px}
+.sh h2{font-size:clamp(30px,4.4vw,40px);color:var(--wine)}
+.lead{color:var(--mute);margin:0 0 24px 60px}
+@media(max-width:600px){.lead{margin-left:0}.sh .n{width:auto}}
+h3{font-size:24px;color:var(--wine-d);margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid,.grid.three{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-size:14px;color:var(--mute)}
+label.f span{display:block;margin-bottom:5px}
+label.f b{color:var(--wine);font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],textarea,select{
+width:100%;font:300 16px/1.4 Jost,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+input.err,textarea.err{border-color:#c0392b;outline-color:#c0392b}
+/* formules */
+.plans{display:grid;gap:12px}
+.plan{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .2s,background .2s}
+.plan:hover{border-color:var(--gold)}
+.plan input{margin:6px 0 0;width:20px;height:20px;accent-color:var(--wine)}
+.plan .t{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--wine);line-height:1.1}
+.plan .k{font-size:13px;color:var(--gold);margin-top:2px}
+.plan .d{grid-column:2/4;color:var(--ink);font-size:15px}
+.plan .m{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.plan .p{text-align:right;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.plan .p small{display:block;font:400 12px Jost,sans-serif;color:var(--mute)}
+.plan .sig{position:absolute;top:-10px;right:18px;background:var(--gold);color:#fff;font-size:12px;padding:2px 10px;border-radius:20px}
+.plan:has(input:checked){border-color:var(--wine);background:var(--sel);box-shadow:0 0 0 1px var(--wine)}
+@media(max-width:520px){.plan{grid-template-columns:24px minmax(0,1fr)}.plan .p{grid-column:2;text-align:left}.plan .d,.plan .m{grid-column:2}}
+/* cases */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+@media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.ck:hover{background:var(--sel)}
+.ck input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--wine)}
+.ck em{font-style:normal;color:var(--mute);font-size:13px;display:block}
+.moment{border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin-bottom:12px;background:var(--paper)}
+.moment .ck{padding-left:0}
+.moment .ck strong{font-weight:500}
+.moment .sub{display:none;padding-left:32px}
+.moment:has(input[type=checkbox]:checked) .sub{display:grid}
+.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 24px}
+.conds div{border-top:2px solid var(--gold);padding-top:10px;font-size:14px;color:var(--mute)}
+.conds strong{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+@media(max-width:600px){.conds{grid-template-columns:minmax(0,1fr)}}
+/* envoi */
+.send{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:36px}
+.send h2{font-size:clamp(30px,4.4vw,40px);color:var(--wine);margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:40px;font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none;border:1px solid var(--wine)}
+.btn.pri{background:var(--wine);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#170b10}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#170b10}}
+.btn.sec{background:transparent;color:var(--wine)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{font-size:14px;color:var(--mute);min-height:22px}
+.msg.ok{color:#2e7d4f}.msg.bad{color:#c0392b}
+pre.recap{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:320px;overflow:auto;margin:0}
+details summary{cursor:pointer;color:var(--wine);font-size:15px;padding:8px 0}
+/* barre récap */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--wine);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.bar .prog{flex:1 1 160px;height:4px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.bar .prog i{display:block;height:100%;width:0;background:#d9b97f;transition:width .4s}
+.bar .sel{font-size:14px;color:#f3dfe6}
+.bar .sel b{font-family:"Cormorant Garamond",serif;font-size:20px;color:#fff;font-weight:600;white-space:nowrap}
+.bar a{color:#fff;font-size:14px;border:1px solid #d9b97f;border-radius:30px;padding:8px 16px;text-decoration:none;white-space:nowrap}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:40px 16px 120px;line-height:1.7}
+footer strong{color:var(--wine);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="mono" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dcae"/><stop offset=".5" stop-color="#c9a265"/><stop offset="1" stop-color="#9c7640"/></linearGradient></defs>
+    <circle cx="80" cy="80" r="74" fill="none" stroke="url(#g)" stroke-width="1.5"/>
+    <circle cx="80" cy="80" r="66" fill="none" stroke="url(#g)" stroke-width=".6"/>
+    <circle cx="62" cy="86" r="26" fill="none" stroke="url(#g)" stroke-width="3"/>
+    <circle cx="98" cy="86" r="26" fill="none" stroke="url(#g)" stroke-width="3"/>
+    <path d="M80 34c-6 0-10 4-10 9 0 7 10 12 10 12s10-5 10-12c0-5-4-9-10-9z" fill="url(#g)"/>
+    <text x="80" y="134" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" fill="#ead6b4" letter-spacing="3">JDV</text>
+  </svg>
+  <div class="brand">JeanDeVersailles · Luxe Events</div>
+  <h1>Questionnaire de préparation de votre mariage</h1>
+  <p>Choisissez votre formule, vos options et partagez-nous l'histoire de votre journée. Chaque réponse nous aide à composer une soirée qui vous ressemble, de la première note du cocktail à la dernière danse.</p>
+  <span class="conf">Ce document restera confidentiel, entre vous et moi</span>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#formule">Formule</a><a href="#options">Options</a><a href="#evenement">Votre journée</a><a href="#deroule">Déroulé</a><a href="#musique">Musiques</a><a href="#histoire">Votre histoire</a><a href="#famille">Mariés &amp; parents</a><a href="#temoins">Témoins</a><a href="#envoi">Envoi</a>
+</nav>
+
+<main>
+<form id="qf" novalidate autocomplete="on">
+
+<section id="formule">
+  <div class="sh"><span class="n">I.</span><h2>Votre formule</h2></div>
+  <p class="lead">Collection mariage 2027. Sélectionnez la formule qui vous attire ; nous l'affinerons ensemble.</p>
+  <div class="plans" id="plans"></div>
+  <div class="conds">
+    <div><strong>Logistique incluse</strong>Installation, désinstallation et mise en place technique (4 h à 6 h en plus de la prestation), transport jusqu'à 50 km.</div>
+    <div><strong>Hors tarif</strong>Frais de déplacement hors région, repas et, le cas échéant, hébergement à la charge du client.</div>
+    <div><strong>Réservation</strong>Arrhes de 20 % à la commande par virement pour confirmer la date. Règlement possible en 3 fois sans frais par chèque.</div>
+  </div>
+</section>
+
+<section id="options">
+  <div class="sh"><span class="n">II.</span><h2>Options &amp; envies</h2></div>
+  <p class="lead">Cochez tout ce qui vous ferait plaisir. Les options non incluses dans votre formule sont chiffrées sur devis.</p>
+  <h3>Animation &amp; technique</h3>
+  <div class="checks" data-group="Options animation & technique" id="optA"></div>
+  <h3>Musiciens &amp; artistes live</h3>
+  <div class="checks" data-group="Musiciens live" id="optB"></div>
+</section>
+
+<section id="evenement">
+  <div class="sh"><span class="n">III.</span><h2>Votre journée</h2></div>
+  <p class="lead">Les informations pratiques sur la date, le lieu et le déroulé horaire.</p>
+  <div class="grid">
+    <label class="f"><span>Date de la soirée <b>*</b></span><input type="date" name="Date de la soirée" required></label>
+    <label class="f"><span>Lieu (ville) <b>*</b></span><input type="text" name="Lieu" required></label>
+    <label class="f"><span>Nom de la salle / du domaine</span><input type="text" name="Nom de la salle"></label>
+    <label class="f"><span>Contact du responsable de la salle</span><input type="text" name="Contact responsable salle" placeholder="Nom, téléphone, email"></label>
+  </div>
+  <h3>Horaires</h3>
+  <div class="grid three">
+    <label class="f"><span>Heure de la mairie</span><input type="time" name="Heure mairie"></label>
+    <label class="f"><span>Heure de la cérémonie</span><input type="time" name="Heure cérémonie"></label>
+    <label class="f"><span>Début de la soirée</span><input type="time" name="Heure début soirée"></label>
+    <label class="f"><span>Fin de la soirée</span><input type="time" name="Heure fin soirée"></label>
+  </div>
+  <h3>Ambiance &amp; invités</h3>
+  <div class="grid">
+    <label class="f"><span>Thème de la soirée</span><input type="text" name="Thème de la soirée" placeholder="Ex. bohème chic, Riviera, Gatsby…"></label>
+    <label class="f"><span>Couleurs souhaitées pour les lumières</span><input type="text" name="Couleurs lumières" placeholder="Ex. blanc chaud et or"></label>
+    <label class="f"><span>Nombre d'invités à l'apéritif</span><input type="number" min="0" name="Invités apéritif" inputmode="numeric"></label>
+    <label class="f"><span>Nombre d'invités en soirée</span><input type="number" min="0" name="Invités soirée" inputmode="numeric"></label>
+    <label class="f"><span>Apéritif : intérieur ou extérieur ?</span><select name="Apéritif lieu"><option value="">—</option><option>Intérieur</option><option>Extérieur</option><option>Les deux / selon météo</option></select></label>
+    <label class="f"><span>Soirée : intérieur ou extérieur ?</span><select name="Soirée lieu"><option value="">—</option><option>Intérieur</option><option>Extérieur</option><option>Les deux / selon météo</option></select></label>
+    <label class="f"><span>Nombre de lieux / espaces</span><select name="Nombre de lieux"><option value="">—</option><option>1</option><option>2</option><option>3 ou plus</option></select></label>
+    <label class="f"><span>Distance approximative depuis Cannes (km)</span><input type="number" min="0" name="Distance depuis Cannes (km)" inputmode="numeric"></label>
+  </div>
+</section>
+
+<section id="deroule">
+  <div class="sh"><span class="n">IV.</span><h2>Les moments clés</h2></div>
+  <p class="lead">Cochez les moments à animer et indiquez, si vous les avez déjà, les musiques choisies.</p>
+  <div id="moments"></div>
+</section>
+
+<section id="musique">
+  <div class="sh"><span class="n">V.</span><h2>Vos musiques</h2></div>
+  <p class="lead">Pour composer votre playlist sur mesure. Vous pouvez aussi l'envoyer plus tard par email.</p>
+  <h3>Styles préférés</h3>
+  <div class="checks" data-group="Styles préférés" id="styles"></div>
+  <div class="grid" style="margin-top:18px">
+    <label class="f full"><span>Artistes et titres que vous adorez</span><textarea name="Musiques préférées" placeholder="Un titre ou un artiste par ligne"></textarea></label>
+    <label class="f full"><span>Musiques que vous n'aimez pas</span><textarea name="Musiques à éviter" placeholder="Ce que vous ne voulez surtout pas entendre"></textarea></label>
+  </div>
+</section>
+
+<section id="histoire">
+  <div class="sh"><span class="n">VI.</span><h2>Votre histoire</h2></div>
+  <p class="lead">Quelques mots sur votre rencontre : la date, le lieu, les circonstances. De quoi glisser une attention personnelle au micro.</p>
+  <div class="grid">
+    <label class="f full"><span>L'histoire de votre rencontre</span><textarea name="Histoire de la rencontre" style="min-height:150px"></textarea></label>
+    <label class="f full"><span>Observations confidentielles</span><textarea name="Observations" placeholder="Une particularité à connaître pour ne blesser personne et n'oublier personne d'important : séparation, absence d'un proche…"></textarea></label>
+  </div>
+</section>
+
+<section id="famille">
+  <div class="sh"><span class="n">VII.</span><h2>Les mariés &amp; leurs parents</h2></div>
+  <p class="lead">Les coordonnées utiles le jour J. Au moins un email et un téléphone sont nécessaires pour vous répondre.</p>
+  <div id="people"></div>
+</section>
+
+<section id="temoins">
+  <div class="sh"><span class="n">VIII.</span><h2>Les témoins</h2></div>
+  <p class="lead">Pourquoi les avez-vous choisis ? Présentez-les en quelques mots : caractère, passions, parcours de vie.</p>
+  <div id="wit"></div>
+</section>
+
+<div class="send" id="envoi">
+  <h2>Envoyer votre questionnaire</h2>
+  <p style="margin:0;color:var(--mute)">Vos réponses sont envoyées à <strong style="color:var(--wine)">jeandeversailles@jdv.one</strong>. Le bouton ouvre votre messagerie avec le message déjà rédigé : il ne vous reste qu'à cliquer sur « Envoyer ». Si rien ne s'ouvre, copiez vos réponses et collez-les dans un email à cette adresse.</p>
+  <label class="ck" style="margin-top:16px"><input type="checkbox" id="rgpd"><span>J'accepte que ces informations soient utilisées par JeanDeVersailles Productions uniquement pour la préparation de notre événement. <b style="color:var(--wine)">*</b></span></label>
+  <div class="btns">
+    <a class="btn pri" id="mail" href="mailto:jeandeversailles@jdv.one">Envoyer par email</a>
+    <button type="button" class="btn sec" id="copy">Copier mes réponses</button>
+    <button type="button" class="btn sec" id="reset">Effacer le formulaire</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <details><summary>Aperçu du message envoyé</summary><pre class="recap" id="recap"></pre></details>
+</div>
+
+</form>
+</main>
+
+<footer>
+  <strong>JeanDeVersailles Productions</strong><br>
+  SIREN 510 920 002 · 6 rue Noircarme, 06110 Le Cannet<br>
+  +33 6 15 92 24 97 · jeandeversailles@jdv.one · <a href="https://www.jdv.one" style="color:var(--wine)">www.jdv.one</a> · <a href="https://www.lunedevenus.com" style="color:var(--wine)">www.lunedevenus.com</a><br>
+  © 2019 · Marque déposée INPI ® 2019 ® 2025 · Label LuneDeVenus
+</footer>
+
+<div class="bar" aria-live="polite">
+  <span class="sel">Formule : <b id="barPlan">à choisir</b></span>
+  <span class="prog" title="Progression"><i id="barProg"></i></span>
+  <a href="#envoi">Envoyer</a>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PLANS=[
+ ["Le Clair de Lune","Guitare & chant live","Une ambiance détendue et raffinée pour le vin d'honneur ou le cocktail : jazz lounge, moderne & actuel.","590 €",["1 h 30","30 à 70 invités","Intérieur ou extérieur","Sono 150 W"]],
+ ["Le Lever du Jour","Guitare & chant live · DJ dance mix","Du cocktail tout en douceur à la fête pour ceux qui veulent danser : jazz lounge, disco, années 80…","790 €",["2 h 30","50 à 100 invités","Intérieur ou extérieur","Sono 600 W"]],
+ ["Le Solstice","DJ live mix · playlist sur mesure","Le dîner et la soirée dansante : ambiance discrète à table, festive sur la piste, animations, jeux, vidéo et mise en lumière aux couleurs de votre thème.","1 290 €",["6 h","50 à 150 invités","Vidéo projection","Animation micro & jeux"]],
+ ["Le Premium","Guitare & chant live · DJ · 2 espaces","Cocktail, dîner et soirée dansante avec deux installations son, animations complètes et mise en lumière de la salle.","1 690 €",["8 h","50 à 150 invités","2 salles ou lieux","Boule à facettes · party dance"]],
+ ["Le Prestige","Groupe live · 2 chanteurs · DJ · 3 espaces","L'expérience complète, du vin d'honneur au bout de la nuit : groupe, karaoké, scénographie lumière (lyres, totems, laser, fumée) et équipe technique dédiée.","dès 6 900 €",["15 h","80 à 500 invités","2 à 3 lieux","6 lyres · 6 totems · 5000 W"],1],
+ ["Je souhaite être conseillé(e)","Formule sur mesure","Vous hésitez ou votre projet sort du cadre ? Nous composons ensemble une proposition adaptée.","Sur devis",["Rendez-vous ou appel découverte"]]
+];
+$('#plans').innerHTML=PLANS.map((p,i)=>`<label class="plan">${p[5]?'<span class="sig">Signature</span>':''}
+<input type="radio" name="Formule choisie" value="${esc(p[0]+' – '+p[3]+(p[3].includes('€')?' HT':''))}" data-short="${esc(p[0])}">
+<div><div class="t">${esc(p[0])}</div><div class="k">${esc(p[1])}</div></div>
+<div class="p">${esc(p[3])}${p[3].includes('€')?'<small>HT</small>':''}</div>
+<div class="d">${esc(p[2])}</div><div class="m">${p[4].map(x=>'<span>◆ '+esc(x)+'</span>').join('')}</div></label>`).join('');
+
+const ck=(id,arr)=>{$(id).innerHTML=arr.map(a=>{const [t,e]=Array.isArray(a)?a:[a,''];return `<label class="ck"><input type="checkbox" value="${esc(t)}"><span>${esc(t)}${e?'<em>'+esc(e)+'</em>':''}</span></label>`}).join('')};
+ck('#optA',[["Karaoké avec écran TV","En fin de soirée, pour les éternels fêtards"],["Vidéo projection grand écran","Photos, diaporama, vidéo des mariés"],["Jeux & animations micro","Quiz musical, jeu Lui/Elle/Moi, chaises musicales, cadeaux"],["Blind test"],["Mise en lumière aux couleurs du thème"],["Scénographie lumière","Lyres, totems, laser, fumée"],["Boule à facettes · party dance"],["Deuxième espace sonorisé","Cocktail et dîner dans deux lieux différents"],["Prolongation au-delà de l'horaire prévu"],["Haie d'honneur & animation de l'entrée des mariés"]]);
+ck('#optB',["Violoniste électrique","Saxophoniste","Percussionniste","Guitariste","Chanteurs / chanteuses","Groupe gospel","Groupe pop / soul / funk","Groupe live complet"]);
+ck('#styles',["Jazz lounge","Pop / pop rock","Années 60 – 70","Disco & années 80","Années 90 – 2000","Hits actuels","Rock & rétro","Variété française","R&B / hip-hop","Électro / house","Latino / reggaeton","Musiques du monde / orientales"]);
+
+const MOM=[
+ ["Le vin d'honneur & cocktail","Live music guitare & chant en strolling parmi vos invités",[]],
+ ["L'entrée des mariés","Haie d'honneur et animation micro",["Musique de l'entrée des mariés"]],
+ ["Le dîner","Musique d'ambiance & intermèdes : jeux, chant, quiz, vidéo",["Ambiance souhaitée pendant le dîner"]],
+ ["Le lancer du bouquet & les discours","Interventions des proches, discours, dédicaces",["Musique du lancer du bouquet","Nombre de discours prévus"]],
+ ["L'arrivée du gâteau","La pièce montée sur la musique choisie",["Musique de l'arrivée du gâteau"]],
+ ["L'ouverture du bal","Première et deuxième danses ; en option, la troisième avec vos parents",["Première danse (titre – artiste)","Deuxième danse (titre – artiste)","Troisième danse avec les parents"]],
+ ["La soirée dansante","DJ et playlist personnalisée, jusqu'au bout de la nuit",[]],
+ ["Le karaoké","Place aux voix, jusqu'aux dernières notes",[]]
+];
+$('#moments').innerHTML=MOM.map((m,i)=>`<div class="moment"><label class="ck"><input type="checkbox" data-moment="${esc(m[0])}"><span><strong>${esc(m[0])}</strong><em>${esc(m[1])}</em></span></label>
+${m[2].length?`<div class="sub grid">${m[2].map(f=>`<label class="f"><span>${esc(f)}</span><input type="text" name="${esc(m[0]+' – '+f)}"></label>`).join('')}</div>`:''}</div>`).join('');
+
+const person=(title,pre,full,req)=>`<h3>${esc(title)}</h3><div class="grid">
+<label class="f"><span>Nom / Prénom(s)${req?' <b>*</b>':''}</span><input type="text" name="${pre} – Nom" ${req?'required':''} autocomplete="${req?'name':'off'}"></label>
+${full?`<label class="f"><span>Profession</span><input type="text" name="${pre} – Profession"></label><label class="f full"><span>Adresse</span><input type="text" name="${pre} – Adresse"></label>`:''}
+<label class="f"><span>Email${req?' <b>*</b>':''}</span><input type="email" name="${pre} – Email" ${req?'required':''}></label>
+<label class="f"><span>Téléphone${req?' <b>*</b>':''}</span><input type="tel" name="${pre} – Téléphone" ${req?'required':''}></label></div>`;
+$('#people').innerHTML=[person('La mariée','Mariée',1,1),person('Mère de la mariée','Mère de la mariée'),person('Père de la mariée','Père de la mariée'),person('Le marié','Marié',1,1),person('Mère du marié','Mère du marié'),person('Père du marié','Père du marié')].join('');
+$('#wit').innerHTML=[1,2,3,4].map(n=>`<h3>Témoin ${n}</h3><div class="grid">
+<label class="f"><span>Nom / Prénom(s)</span><input type="text" name="Témoin ${n} – Nom"></label>
+<label class="f"><span>Email</span><input type="email" name="Témoin ${n} – Email"></label>
+<label class="f"><span>Téléphone</span><input type="tel" name="Témoin ${n} – Téléphone"></label>
+<label class="f"><span>Lien avec vous</span><input type="text" name="Témoin ${n} – Lien" placeholder="Ami d'enfance, sœur…"></label>
+<label class="f full"><span>Pourquoi l'avez-vous choisi(e) ? Présentation en quelques mots</span><textarea name="Témoin ${n} – Présentation" style="min-height:80px"></textarea></label></div>`).join('');
+
+const form=$('#qf'),KEY='jdv-mariage-2027';
+const SECTIONS=[["formule","FORMULE"],["options","OPTIONS"],["evenement","VOTRE JOURNÉE"],["deroule","MOMENTS CLÉS"],["musique","MUSIQUES"],["histoire","HISTOIRE & OBSERVATIONS"],["famille","MARIÉS & PARENTS"],["temoins","TÉMOINS"]];
+
+function build(){
+  const out=["QUESTIONNAIRE MARIAGE – JeanDeVersailles Luxe Events",""];
+  for(const [id,t] of SECTIONS){
+    const sec=document.getElementById(id),lines=[];
+    sec.querySelectorAll('.checks').forEach(g=>{const v=[...g.querySelectorAll('input:checked')].map(i=>i.value);if(v.length)lines.push(g.dataset.group+' : '+v.join(', '))});
+    if(id==='deroule'){sec.querySelectorAll('.moment').forEach(m=>{const c=m.querySelector('input[type=checkbox]');if(!c.checked)return;lines.push('✓ '+c.dataset.moment);m.querySelectorAll('input[type=text]').forEach(i=>{if(i.value.trim())lines.push('   '+i.name.split(' – ').slice(1).join(' – ')+' : '+i.value.trim())})})}
+    else sec.querySelectorAll('input[name]:not([type=radio]),textarea,select').forEach(i=>{if(i.value.trim())lines.push(i.name+' : '+i.value.trim())});
+    const r=sec.querySelector('input[type=radio]:checked');if(r)lines.unshift('Formule choisie : '+r.value);
+    if(lines.length)out.push('━━ '+t+' ━━',...lines,'');
+  }
+  return out.join('\n');
+}
+function subject(){
+  const n=[form.elements['Mariée – Nom'].value,form.elements['Marié – Nom'].value].filter(x=>x.trim()).join(' & ')||'Futurs mariés';
+  const d=form.elements['Date de la soirée'].value;
+  return 'Questionnaire mariage – '+n+(d?' – '+d.split('-').reverse().join('/'):'');
+}
+function save(){try{const d={};form.querySelectorAll('input,textarea,select').forEach((e,i)=>{d[i]=e.type==='checkbox'||e.type==='radio'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;form.querySelectorAll('input,textarea,select').forEach((e,i)=>{if(!(i in d))return;if(e.type==='checkbox'||e.type==='radio')e.checked=d[i];else e.value=d[i]})}catch(e){}}
+function refresh(){
+  const r=form.querySelector('input[type=radio]:checked');$('#barPlan').textContent=r?r.dataset.short:'à choisir';
+  const all=[...form.querySelectorAll('#evenement input,#evenement select,#famille input[required],#histoire textarea,#musique textarea')];
+  const filled=all.filter(e=>e.value.trim()).length+(r?3:0)+(form.querySelector('#deroule input:checked')?2:0);
+  $('#barProg').style.width=Math.min(100,Math.round(filled/(all.length+5)*100))+'%';
+  const txt=build();$('#recap').textContent=txt;
+  $('#mail').href='mailto:jeandeversailles@jdv.one?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(txt);
+}
+function check(){
+  let bad=null;form.querySelectorAll('[required]').forEach(e=>{const ok=e.value.trim()&&(e.type!=='email'||/^\S+@\S+\.\S+$/.test(e.value));e.classList.toggle('err',!ok);if(!ok&&!bad)bad=e});
+  const m=$('#msg');
+  if(!form.querySelector('input[type=radio]:checked')){m.className='msg bad';m.textContent='Merci de choisir une formule (ou « Je souhaite être conseillé(e) »).';$('#formule').scrollIntoView({behavior:'smooth'});return false}
+  if(bad){m.className='msg bad';m.textContent='Merci de compléter les champs marqués d\'un astérisque.';bad.scrollIntoView({behavior:'smooth',block:'center'});bad.focus({preventScroll:true});return false}
+  if(!$('#rgpd').checked){m.className='msg bad';m.textContent='Merci de cocher la case d\'accord pour l\'utilisation de vos informations.';return false}
+  return true;
+}
+form.addEventListener('input',()=>{save();refresh()});
+form.addEventListener('change',()=>{save();refresh()});
+form.addEventListener('submit',e=>e.preventDefault());
+$('#mail').addEventListener('click',e=>{refresh();if(!check()){e.preventDefault();return}const m=$('#msg');m.className='msg ok';m.textContent='Votre messagerie devrait s\'ouvrir avec le message prêt : cliquez sur « Envoyer » pour le transmettre. Rien ne s\'ouvre ? Utilisez « Copier mes réponses » et envoyez-les à jeandeversailles@jdv.one.'});
+$('#copy').addEventListener('click',async()=>{refresh();const m=$('#msg');try{await navigator.clipboard.writeText(subject()+'\n\n'+build());m.className='msg ok';m.textContent='Réponses copiées. Collez-les dans un email à jeandeversailles@jdv.one.'}catch(e){m.className='msg bad';m.textContent='Copie impossible ici : ouvrez « Aperçu du message envoyé » et sélectionnez le texte.';document.querySelector('details').open=true}});
+let armed=false;
+$('#reset').addEventListener('click',()=>{const m=$('#msg');if(!armed){armed=true;m.className='msg bad';m.textContent='Cliquez une seconde fois sur « Effacer le formulaire » pour confirmer.';setTimeout(()=>armed=false,4000);return}armed=false;form.reset();$('#rgpd').checked=false;try{localStorage.removeItem(KEY)}catch(e){}refresh();m.className='msg';m.textContent='Formulaire effacé.'});
+load();refresh();
+}
+</script>
+</body>
+</html>
